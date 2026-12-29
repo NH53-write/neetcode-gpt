@@ -12,7 +12,7 @@ class Solution:
         
         y_pred_clipped = np.clip(y_pred, 1e-7, 1 - 1e-7)
         y_pred_log = np.where(y_true==1, y_true*np.log(y_pred_clipped), (1-y_true)*np.log(1-y_pred_clipped))
-        return - np.round(np.sum(y_pred_log)/y_true.size, 4)
+        return - np.round(np.mean(y_pred_log), 4)
 
 
     def categorical_cross_entropy(self, y_true: NDArray[np.float64], y_pred: NDArray[np.float64]) -> float:
@@ -25,4 +25,4 @@ class Solution:
         mask = y_true==1
         y_pred_product = np.log(y_pred_clipped[mask]) * y_true[mask]
 
-        return - np.round(np.sum(y_pred_product)/y_true.shape[0], 4)
+        return - np.round(np.mean(y_pred_product), 4)
