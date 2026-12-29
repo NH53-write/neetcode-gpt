@@ -1,5 +1,6 @@
 import numpy as np
 from numpy.typing import NDArray
+import torch
 
 
 class Solution:
@@ -14,15 +15,21 @@ class Solution:
         # ReLU: max(0, z)
         # return round(your_answer, 5)
         
-        z = np.dot(x, w) + b
+        x = torch.tensor(x)
+        w = torch.tensor(w)
+
+        z = torch.dot(x, w) + torch.tensor(b)
 
         if activation.lower().strip()=='sigmoid':
-            active_ = 1/(1 + np.exp(-z))
+            active_ = 1/(1 + torch.exp(-z))
 
         elif activation.lower().strip()=='relu':
-            active_ = np.maximum(0, z)
+            # active_ = torch.maximum(torch.tensor(0), z)
+            active_ = torch.clamp(z, min=0)
 
         else:
             raise Exception("Unrecognized activation function")
         
-        return np.round(active_, 5)
+        return torch.round(active_, decimals=5).item()
+
+# Note: Without item(), the output will not be just the number. It'll be a torch tensor that also displays the dtype.
