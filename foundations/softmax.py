@@ -10,8 +10,6 @@ class Solution:
         # return np.round(your_answer, 4)
 
         z_num = np.exp(z - np.max(z))
-
-        # Adding the below line (instead of calculating it in the return statement) took runtime from 25th percentile to 94th percentile
         denom = np.sum(z_num)           
         return np.round(z_num/denom, 4)
 
