@@ -10,6 +10,6 @@ class Solution:
         # return np.round(your_answer, 4)
 
         z_num = np.exp(z - np.max(z))
-
-        return np.round(z_num/np.sum(z_num), 4)
+        denom = np.sum(z_num)
+        return np.round(z_num/denom, 4)
 
