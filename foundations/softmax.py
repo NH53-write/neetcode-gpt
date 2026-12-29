@@ -13,3 +13,4 @@ class Solution:
         denom = np.sum(z_num)           
         return np.round(z_num/denom, 4)
 
+# Note: Calculating the denominator on line 13, instead of doing it in the return statement, took runtime to 95th percentile. Adding this comment on the same line increases the runtime significantly.
