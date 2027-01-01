@@ -45,7 +45,8 @@ class Solution:
         dL_dw = (y_hat - y_true) * y_hat * (1 - y_hat) * x
         dL_db = (y_hat - y_true) * y_hat * (1 - y_hat)
 
-        dL_dw = np.array(dL_dw)
+        dL_dw = dL_dw.detach().numpy()
+        # detach() removes the tensor from the computation graph so PyTorch allows conversion to NumPy without tracking gradients.
         dL_db = dL_db.item()
 
         return (np.round(dL_dw, 5), np.round(dL_db, 5))
